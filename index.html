@@ -1,91 +1,83 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.4">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="How EODEN handles messages, room signals, purchases and privacy requests.">
+<title>EODEN Privacy Policy · Eoden Studios</title>
+<style>
+:root{color-scheme:dark;--ink:#f7f0e5;--muted:#cfc5b8;--accent:#f0b691;--line:#463a33}
+*{box-sizing:border-box}
+body{margin:0;background:#100f0e;color:var(--ink);font:1.0625rem/1.65 system-ui,sans-serif}
+header,main,footer{max-width:48rem;margin:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-block:1.5rem;font-size:.95rem}
+header{border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.85rem;letter-spacing:.13em;font-weight:650;font-size:.9rem;text-decoration:none;color:var(--ink)}
+.brand:before{content:"";display:inline-block;width:1.65rem;height:1.65rem;border:1px solid;border-radius:50%;box-shadow:inset 6px 0,inset 9px 0 #100f0e,inset 10px 0;transform:rotate(36deg)}
+a{color:var(--accent);text-underline-offset:.2em;overflow-wrap:anywhere}
+a:hover{color:white}a:focus-visible{outline:2px solid;outline-offset:4px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.45rem,7.5vw,4.35rem);letter-spacing:-.04em;margin:.75rem 0 1.4rem}
+h2{font-size:clamp(1.75rem,4vw,2.1rem);margin:.3rem 0 1.15rem}
+h3{font-size:1.08rem;margin:1.25rem 0 .25rem}
+p,li{color:var(--muted);margin:0 0 .95rem}
+strong{color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:.55rem 1.35rem;font-size:1rem;margin:1.6rem 0 .5rem}
+section{padding:1.7rem 0;border-bottom:1px solid var(--line)}
+time{display:block;color:var(--accent);font-size:.92rem;margin-top:1rem}
+.lead{font-size:1.18rem;color:var(--ink)}ul{padding-left:1.2rem}li::marker{color:var(--accent)}
+</style>
 </head>
-<body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1">&lt;title&gt;Eoden Privacy Policy&lt;/title&gt;</p>
-<p class="p1">&lt;style&gt;</p>
-<p class="p1">body {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-family: Arial, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background: #070814;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>color: #f2f2f7;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.7;</p>
-<p class="p1">}</p>
-<p class="p1">.container {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>max-width: 900px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin: auto;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>padding: 50px 24px;</p>
-<p class="p1">}</p>
-<p class="p1">.logo {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>color: #14e0bd;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-size: 48px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 800;</p>
-<p class="p1">}</p>
-<p class="p1">.card {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background: #12142a;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid #282b52;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>padding: 28px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 24px;</p>
-<p class="p1">}</p>
-<p class="p1">h1, h2 { color: #ffffff; }</p>
-<p class="p1">h2 { margin-top: 34px; }</p>
-<p class="p1">.accent { color: #14e0bd; }</p>
-<p class="p1">p, li { color: #b8b6e8; }</p>
-<p class="p1">&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1">&lt;div class="container"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;div class="logo"&gt;EODEN&lt;/div&gt;</p>
-<p class="p1">&lt;h1&gt;Privacy Policy&lt;/h1&gt;</p>
-<p class="p1">&lt;p&gt;Last updated: July 2026&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;div class="card"&gt;</p>
-<p class="p1">&lt;p&gt;&lt;span class="accent"&gt;Eoden&lt;/span&gt; is an emoji-based communication utility that lets users transform messages into emoji ciphers without creating an account.&lt;/p&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;h2&gt;Information We Collect&lt;/h2&gt;</p>
-<p class="p1">&lt;p&gt;Eoden does not collect personal information such as name, email address, phone number, physical address, contacts, photos, location data, advertising identifiers, analytics data, or crash reports.&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;h2&gt;Anonymous App Data&lt;/h2&gt;</p>
-<p class="p1">&lt;p&gt;Eoden may generate an anonymous random identifier stored locally on your device. Temporary room codes and synchronization signals may be used only to provide real-time app functionality between connected devices.&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;h2&gt;Messages&lt;/h2&gt;</p>
-<p class="p1">&lt;p&gt;Plain text messages are transformed locally on the user's device into emoji strings. Plain text messages are not stored on Eoden servers.&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;h2&gt;Purchases&lt;/h2&gt;</p>
-<p class="p1">&lt;p&gt;In-app purchases and subscriptions are processed through Apple's In-App Purchase system and RevenueCat. Eoden does not receive or store payment card information.&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;h2&gt;Tracking&lt;/h2&gt;</p>
-<p class="p1">&lt;p&gt;Eoden does not track users across apps or websites and does not sell personal data.&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;h2&gt;Children's Privacy&lt;/h2&gt;</p>
-<p class="p1">&lt;p&gt;Eoden does not knowingly collect personal information from children.&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;h2&gt;Contact&lt;/h2&gt;</p>
-<p class="p1">&lt;p&gt;For privacy questions, contact:&lt;/p&gt;</p>
-<p class="p1">&lt;p&gt;&lt;strong&gt;Vasilis Koklas&lt;/strong&gt;&lt;br&gt;</p>
-<p class="p1">Email: koklasva@hotmail.com&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
-</body>
-</html>
+<body id="top">
+<header><a class="brand" href="https://eoden-studios.flowingosprey512.chatgpt.site/eoden/">EODEN STUDIOS</a><a href="#rights">Contact us</a></header>
+<main>
+<section>
+<time datetime="2026-12-23">Updated 23 December 2026</time>
+<h1>EODEN Privacy Policy</h1>
+<p class="lead">Ordinary messages are encoded on your device. Shared rooms send signals to a server. Mission Mode also sends the encoded message to that server.</p>
+<p>This policy covers the EODEN app on iOS and Android. Vasileios Koklas, based in Greece and using the name Eoden Studios, is responsible for how EODEN handles your personal data.</p>
+<nav aria-label="Privacy topics"><a href="#rooms">Messages &amp; rooms</a><a href="#stores">Purchases &amp; ads</a><a href="#retention">Retention</a><a href="#rights">Your rights</a></nav>
+</section>
+<section id="rooms">
+<h2>Messages and rooms</h2>
+<h3>On your device</h3>
+<p>EODEN works without a separate EODEN login. Language choices, saved room names and codes, an app-generated sender identifier and free access times can be stored on your device. Your operating system may include app data in backups. Solo practice does not send room signals. The app can still check store access when it opens.</p>
+<p>For ordinary messages, EODEN processes the text and symbols on your device. Copying places content on the system clipboard. When you paste or share it elsewhere, other apps, clipboard sync services and recipients may keep copies.</p>
+<h3>When you share a room</h3>
+<p>To deliver signals and coordinate room timing, the service processes the room code, sender identifier, timestamps, rotation settings and actions such as taps, colour changes and slider positions. Invitations and QR codes include the room code. Only give the code to people you trust. Someone else with the code may be able to join and receive signals or a Mission.</p>
+<h3>Mission Mode</h3>
+<p>The app sends encoded symbols, a room code and a sender identifier. The server stores the encoded content and timing information. The first eligible retrieval consumes the Mission, even if the recipient closes it before opening it. Once opened, the message appears for 15 seconds. Emoji encoding does not guarantee confidentiality or prevent screenshots and external copies.</p>
+</section>
+<section id="stores">
+<h2>Purchases and optional ads</h2>
+<p>Apple or Google processes payment through your store account. EODEN does not ask for your card number. We use RevenueCat to check and restore access, manage subscriptions and understand purchase activity. The app can contact RevenueCat at launch, even if you have never bought a plan.</p>
+<p>RevenueCat processes a generated customer identifier, app and device information, purchase history, receipts or transaction references and entitlement status. It can determine country from the store transaction or your IP address. This does not require GPS access.</p>
+<p>Live advertising is disabled in this release. In versions with optional rewarded ads enabled, Google’s consent service can check which choices apply when you open the app. A rewarded ad is requested only after you choose to watch one and the consent check permits it. Google may process IP address, approximate location, device or account identifiers, interactions and diagnostics for ad delivery, measurement, security and fraud prevention. This can apply to non-personalized ads too. Where available, you can revisit your choices in <strong>Account &amp; help</strong>.</p>
+<p>See the privacy information from <a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://policies.google.com/privacy">Google</a> and <a href="https://www.revenuecat.com/privacy/">RevenueCat</a>.</p>
+</section>
+<section>
+<h2>Why we process data</h2>
+<p>We process room activity, messages and purchase records as needed to provide the features you request. Without the relevant information, shared rooms, Mission delivery or purchase restoration may not work. We rely on our legitimate interests in keeping the service reliable, preventing misuse, responding to support requests and understanding purchase performance. We process records when required by law and seek consent where required for optional advertising or measurement.</p>
+<p>Railway hosts the room service in Europe. The app uses HTTPS for service requests. Network providers and hosting infrastructure can process IP addresses, request paths, timestamps and connection or error information. Paths can contain room codes. If you email us, we receive your address and what you choose to send through our email provider.</p>
+<p>Service providers may process information outside the European Economic Area, including in the United States. Where required, transfers rely on an applicable adequacy decision or safeguards such as the European Commission’s standard contractual clauses. Contact us for details. See the data processing terms for <a href="https://railway.com/legal/dpa">Railway</a> and <a href="https://www.revenuecat.com/dpa">RevenueCat</a>.</p>
+</section>
+<section id="retention">
+<h2>How long information lasts</h2>
+<ul>
+<li><strong>Signals</strong> are available for five minutes. Expired entries can remain in memory until cleanup or a service restart.</li>
+<li><strong>Unread Missions</strong> are available for up to ten minutes, unless retrieved, replaced or deleted sooner. Cleanup of expired records and backup copies can take longer.</li>
+<li><strong>Room settings</strong> include a code, rotation interval and creation time. They have no automatic expiry. Leaving a room or removing a saved entry on your phone does not erase the server record. You can request deletion.</li>
+<li><strong>Operational logs and backups</strong> can outlast the visible message. Our current Railway log retention is 30 days. Daily backups expire after about six days. Manual recovery snapshots may remain until removed. A restore may bring earlier records back into the service.</li>
+<li><strong>Purchases and support</strong> are kept as needed to maintain or restore access, resolve requests and disputes and meet legal recordkeeping duties. A lifetime purchase can require an ongoing record. The stores retain their own records under their policies.</li>
+</ul>
+</section>
+<section id="rights">
+<h2>Your choices and rights</h2>
+<p>You can clear your clipboard, remove local room entries where available and manage subscriptions through the store. Deleting the app does not cancel a subscription. If you are under 18, ask a parent or guardian for help with privacy choices and purchases.</p>
+<p>Depending on applicable law, you can ask for access, correction, deletion, restriction or a portable copy of your information. You may object to processing based on legitimate interests and withdraw consent at any time without affecting earlier lawful processing. You may complain to your local data protection authority or the <a href="https://www.dpa.gr/en">Hellenic Data Protection Authority</a>.</p>
+<p>For privacy questions or requests, email <a href="mailto:vasileioskoklas95@gmail.com?subject=EODEN%20privacy">vasileioskoklas95@gmail.com</a>. Tell us which platform and feature are involved. We may need to verify your request or ask for a reference to find your data. Please leave out private messages, active room codes, passwords and payment details.</p>
+</section>
+</main>
+<footer><a href="https://eoden-studios.flowingosprey512.chatgpt.site/eoden/">About EODEN</a><a href="#top">Back to top</a></footer>
+</body></html>
